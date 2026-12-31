@@ -1,0 +1,58 @@
+---
+# Zabbix DevOps Lab
+# Central configuration file
+
+lab:
+  name: zabbix-devops-lab
+  hostname: zabbix-lab
+  timezone: America/Sao_Paulo
+  install_dir: /opt/zabbix-lab
+
+vm:
+  box: rockylinux/9
+  cpus: 4
+  memory: 4096
+  ip: 192.168.56.10
+
+docker:
+  enabled: true
+
+database:
+  image: mysql
+  version: "8.0"
+  name: zabbix
+  user: zabbix
+
+zabbix:
+  version: "7.0"
+  image_tag: "alpine-7.0-latest"
+  server_image: zabbix/zabbix-server-mysql
+  frontend_image: zabbix/zabbix-web-nginx-mysql
+  server_port: 10051
+  frontend_port: 8080
+
+agent:
+  enabled: true
+  version: "7.0"
+  port: 10050
+
+grafana:
+  enabled: true
+  image: grafana/grafana
+  version: "12.0.0"
+  port: 3000
+  plugins:
+    - alexanderzobnin-zabbix-app
+
+workspace:
+  enabled: true
+  path: /workspace
+
+backup:
+  enabled: true
+  path: /backups
+  retention_days: 30
+
+extensions:
+  kubernetes:
+    enabled: false

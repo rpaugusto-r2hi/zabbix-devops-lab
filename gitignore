@@ -1,0 +1,32 @@
+# Vagrant and virtual machines
+.vagrant/
+*.box
+*.vdi
+*.vmdk
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+config/lab.local.yml
+*.retry
+*.pem
+*.key
+
+# Personal workspace and backups
+/workspace/*
+!/workspace/README.md
+/backups/*
+!/backups/.gitkeep
+*.sql
+*.sql.gz
+*.log
+
+# Python and local editors
+__pycache__/
+*.py[cod]
+.venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

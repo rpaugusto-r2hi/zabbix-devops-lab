@@ -1,0 +1,21 @@
+---
+- name: Provision Zabbix DevOps Lab
+  hosts: all
+  become: true
+
+  vars_files:
+    - ../config/lab.yml
+
+  roles:
+    - role: common
+
+    - role: docker
+      when: docker.enabled | bool
+
+    - role: zabbix
+
+    - role: zabbix_agent
+      when: agent.enabled | bool
+
+    - role: grafana
+      when: grafana.enabled | bool
